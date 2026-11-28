@@ -1,0 +1,352 @@
+# Awesome REA：用 AI 逆向一切 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+[English](README.md) · **简体中文**
+
+<p align="center">
+  <img src="assets/readme/hero.zh-CN.svg" width="100%" alt="Awesome REA：AI Agent 逆向并重建了什么，哪些真的用了 REA。示例：DX-Ball 标 REA，Universal Modder 标 AI 逆向，PhotoCraft 标重写，Linux 上的 Apple TV 遥控器标待核实">
+</p>
+
+<p align="center">
+  <a href="https://github.com/AIshihzong/awesome-reverse-engineer-anything/releases"><img src="https://img.shields.io/github/v/release/AIshihzong/awesome-reverse-engineer-anything?label=%E5%91%A8%E6%8A%A5&color=3fb950" alt="最新一期周报"></a>
+  <a href="https://github.com/AIshihzong/awesome-reverse-engineer-anything"><img src="https://img.shields.io/github/stars/AIshihzong/awesome-reverse-engineer-anything?style=flat&color=f0b429" alt="GitHub Star 数"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC0--1.0-lightgrey" alt="许可：CC0-1.0"></a>
+</p>
+
+**看看 AI Agent 逆向并重建了什么，哪些今天就能用，哪些真的用了 REA。**
+
+> 非官方列表，与 morluto/rea 无隶属关系。
+
+**一句话结论：**[转发最多的 6 个案例](#先看这些)里，只有 DX-Ball 在自己的仓库里写明用了 REA；另外 2 个只在作者的帖子里这么说，其余 3 个用的是别的工具，或者还没核实。[逐条核查](docs/is-it-rea.zh-CN.md)
+
+**[REA 是什么？常见问题](docs/what-is-rea.zh-CN.md)** · **[按被替代的软件找项目](docs/by-app.zh-CN.md)** · **[REA 说法核实](docs/is-it-rea.zh-CN.md)** · **[REA 到底有没有用：对照实验](#rea-到底有没有用对照实验)** · **[本周新增](docs/new-this-week.zh-CN.md)** · **[投稿案例](https://github.com/AIshihzong/awesome-reverse-engineer-anything/issues/new?template=case.yml)**
+
+> ⭐ **[点个 Star](https://github.com/AIshihzong/awesome-reverse-engineer-anything)** 就能收藏，在 GitHub 动态里随时找到这份列表（不提 PR 的话不用 fork）；或者 **Watch → Custom → Releases**，每周收到一期 [AI 逆向周报](https://github.com/AIshihzong/awesome-reverse-engineer-anything/releases)。
+
+"REA" 原指 [morluto/rea](https://github.com/morluto/rea)（Reverse Engineer Anything），一个开源 MCP Server + CLI（npm 包 `rea-agents`，2026-11-01 时 41.7 万+ Star），让 Claude Code、Codex 等编码 Agent 在**没有源码**的情况下检查原生二进制、Electron 应用、.NET 程序集、APK、固件和网站，解释功能如何实现、给出证据，再在你自己的项目里重建。它本身不做反编译，而是把 Hopper / Ghidra / IDA / JADX 等现有工具编排给 Agent 使用。
+
+现在 "REA" 也常被用来泛指整股浪潮：AI Agent 逆向并重建闭源软件，无论用的是 REA，还是 Claude Code / Codex 加 Ghidra / IDA MCP。本列表收录这股浪潮，标明每个案例实际用了什么工具。
+
+**标签说明**
+
+- `REA`：项目 README、作者帖子或官方案例写明使用了 morluto/rea。
+- `AI 逆向`：使用了其他 AI 工具，或未写明工具。
+- `重写`：clean-room 重写，没有逆向证据。
+- `待核实`：暂时无法核实。
+
+每个标签怎么核对，见[这份列表怎么保证准确](#这份列表怎么保证准确)。
+
+> 本列表中的数据与链接核对于 2026-10-21，REA 星数更新于 2026-11-01，此后新增的条目更新于 2026-11-26。REA 及其周边项目每周都在变化，引用某个数字前请先看它旁边的日期。
+
+## 今天就能用
+
+现在就能跑的开源项目，按它替代或兼容的软件列出。[完整索引](docs/by-app.zh-CN.md)有 38 行，每行写明许可和状态。
+
+| 替代或兼容             | 项目                                                                        | 标签          | 说明                               |
+| ----------------- | ------------------------------------------------------------------------- | ----------- | -------------------------------- |
+| OBS Studio        | [rec-rs](https://github.com/michaelshimeles/rec-rs)                       | `REA`       | Rust 写的 macOS 录屏工具，需从源码构建        |
+| 罗技 G HUB          | [OpenGHub](https://github.com/Slyvan25/OpenGHub)                          | `手工逆向`      | Linux 原生替代品，走 HID++ 2.0 协议       |
+| LG 电视上的 Plex      | [plx-native](https://github.com/GLinnik21/plx-native)                     | `AI 逆向`     | 启动和选片界面比官方应用快                    |
+| PowerToys 取色器     | [hexgrab](https://github.com/iammukeshm/hexgrab)                          | `REA`       | .NET 10 取色小工具                    |
+| Axure RP `.rp` 文件 | [zee-rp](https://github.com/LilZeeCN/zee-rp)                              | `REA`（作者回复） | 读写原型的 CLI 和 MCP，只在 macOS 验证过     |
+| Paper（设计画布）       | [paper-rs](https://github.com/michaelshimeles/paper-rs)                   | `REA`       | Rust 写的无限画布设计工具                  |
+| Blender           | [blender-agent-sdk](https://github.com/yazzang-homelab/blender-agent-sdk) | `REA`       | Blender 的 Python SDK，需自备 Blender |
+| 东方 Project 系列     | [th08](https://github.com/N0zoM1z0/th08) 等                                | `AI 逆向`     | 需要你自己的原版游戏数据                     |
+
+## 先看这些
+
+| 案例                                                                                       | 做了什么                                                                                    | 热度                        | 标签          |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------- | ----------- |
+| [Universal Modder](https://github.com/rehan-remade/universal-modder)，作者 @rehan_shei      | 把 Minecraft 内容放进你拥有的 GTA V 等游戏                                                          | 1.4 万赞                    | `AI 逆向`     |
+| [Steam 游戏 30 分钟跑进 Unity](https://x.com/AIWarper/status/2109060856466264566)，作者 @AIWarper | 把自己买的游戏反编译成 C#，用 Opus 5.5                                                               | 46.7 万浏览                  | `REA`（作者帖子） |
+| [Claude Slides 编辑器](https://x.com/dotey/status/2109151666020794711)，作者 @dotey            | 还原混淆的网页前端后用 Claude Code 重写（[baocut](https://github.com/JimLiu/baocut)，source-available） | 686 赞，8.1 万浏览（2026-10-12） | `REA`（作者帖子） |
+| [LG 电视原生 Plex 客户端](https://github.com/GLinnik21/plx-native)，作者 GLinnik21                 | 用 Ghidra + Claude Code 研究电视原生媒体栈，选择界面从约 30 秒降到约 3 秒                                     | 7,268 赞（转述）               | `AI 逆向`     |
+| [Apple TV 遥控器接上 Linux](https://github.com/a-funk/open-appleremote)，作者 @alexzfunk         | 逆向初代遥控器的蓝牙协议                                                                            | 5,419 赞                   | `待核实`       |
+| [DX-Ball 复原](https://github.com/N0zoM1z0/dx-ball)                                        | 一个函数复原后 3,205 个原版 x86 用例对照，63 字节逐字节一致                                                   | 官方案例                      | `REA`       |
+
+快照日期：赞数来自 [songshikang0111/awesome-REA-cases](https://github.com/songshikang0111/awesome-REA-cases)（2026-10-12）。
+
+## REA 到底有没有用：对照实验
+
+我们目前知道的 REA 对照测试有两组，都来自第三方：
+
+- [rea-lab](https://github.com/pablodiazjorge/rea-lab)：五项预注册研究，用 Claude Code 共跑 482 次。没有一项发现 REA 能显著提高解题率，使用 REA 时时间和花费约为两倍。详见[教程与深度调研](#教程与深度调研)。
+- [leanrea](https://github.com/aicodeking/leanrea)：对比 REA 6.5.0 跑了 36 次。一个只用命令行工具的 Skill 准确率与 REA 相当（74/75 对 75/75），耗时少 38%，花费少 35%。每组只重复 3 次，只用了一个模型、一台机器。
+
+自己做过对比测试？欢迎[投稿](https://github.com/AIshihzong/awesome-reverse-engineer-anything/issues/new?template=case.yml)。
+
+- [按被替代的软件找项目](docs/by-app.zh-CN.md)：Photoshop、Word、Excel、OBS、Roblox 引擎等替代项目的索引。
+- [REA 说法核实](docs/is-it-rea.zh-CN.md)：逐个案例核对是否真的用了 REA。
+- [本周新增](docs/new-this-week.zh-CN.md)
+
+> ⚠️ 逆向工程受各地法律、软件许可协议和服务条款约束。本列表只收录公开信息，仅供学习、研究、互操作和软件保存用途；使用前请确认你有权分析目标软件。详见[合规与争议](#合规与争议)。
+
+## 目录
+
+- [官方资源](#官方资源)
+- [官方案例](#官方案例)
+- [社区案例：用 REA 做出来的东西](#社区案例用-rea-做出来的东西)
+- [同一波浪潮：未写明使用 REA 的 AI 逆向项目](#同一波浪潮未写明使用-rea-的-ai-逆向项目)
+- [静态重编译：把游戏翻译成原生程序](#静态重编译把游戏翻译成原生程序)
+- [行为对照式重写](#行为对照式重写)
+- [插件与集成](#插件与集成)
+- [教程与深度调研](#教程与深度调研)
+- [相关 MCP 逆向工具](#相关-mcp-逆向工具)
+- [其他列表](#其他列表)
+- [社区讨论与媒体](#社区讨论与媒体)
+- [合规与争议](#合规与争议)
+
+本列表的其他页面：[REA 是什么？常见问题](docs/what-is-rea.zh-CN.md)、[按被替代的软件找项目](docs/by-app.zh-CN.md)、[REA 说法核实](docs/is-it-rea.zh-CN.md)、[本周新增](docs/new-this-week.zh-CN.md)、[X 上的案例与帖子](docs/x-posts.zh-CN.md) · [English](docs/x-posts.md)、[关于 REA 的帖子与报道](docs/press-and-posts.zh-CN.md)，以及[投稿模板](.github/ISSUE_TEMPLATE/case.yml)。新增条目的规则见[贡献](#贡献)。
+
+## 官方资源
+
+- [morluto/rea](https://github.com/morluto/rea) - REA 主仓库，MIT 协议。`npx rea-agents setup` 一键接入 Agent。
+- [rea.tools](https://rea.tools/) - 官网，含[图文指南](https://rea.tools/guides/)、[案例](https://rea.tools/showcase/)和博客。
+- [rea-agents（npm）](https://www.npmjs.com/package/rea-agents) - CLI 与 MCP Server 的发布包。
+- [skills.sh 上的 REA Skill](https://skills.sh/morluto/rea/reverse-engineer-anything) - 只安装调查工作流指令的 Agent Skill。
+- [REA 中文 README](https://github.com/morluto/rea/blob/main/docs/readme/README_zh.md) - 官方简体中文文档。
+- [MCP 工具目录的生成说明](https://github.com/morluto/rea/blob/main/docs/reference/mcp-contracts.md#generated-catalog) - 说明如何生成全部工具、Provider 和 CLI 命令清单（生成结果不入库）。
+- [morluto/awesome-reverse-engineering](https://github.com/morluto/awesome-reverse-engineering) - REA 作者维护的通用逆向工程工具与学习资源列表，CC0-1.0。
+- [Discord 社区](https://discord.gg/GkcryMnJDM) - 官方 Q&A 与 Show and Tell。
+
+## 官方案例
+
+以下案例出自 rea.tools 官方案例页，标签为 `REA`。
+
+- [DX-Ball：复原声像计算函数](https://rea.tools/showcase/dx-ball/) - `REA` 从一次声音调用追到位置转声像的辅助函数，补全成 C。复原的这一个函数通过 3,205 个原版 x86 对照用例，编译后 63 字节逐字节一致。整款游戏尚未完成。
+- [Notion：追踪 Electron 剪贴板桥](https://rea.tools/showcase/notion/) - `REA` 从渲染进程的剪贴板 API 追到 preload、IPC 和主进程，并找到复制内容里指向本地数据的标记。
+- [TH04：复原 DOS 弹幕环计算](https://rea.tools/showcase/th04/) - `REA` 分析 PC-98 版《东方幻想乡》的 16 位指令，复原固定角度与自机狙角度计算。REA 用于为案例页做的一次新检查，复原工程本身来自 TH04 项目。
+- [Aegis：身份验证器如何生成登录码](https://rea.tools/showcase/aegis/) - `REA` 在 Aegis 3.4.3 的 Android 应用中追踪 TOTP 验证码的生成路径。
+- [CTF：解一道 flag 校验题](https://rea.tools/showcase/ctf/) - `REA` 用 REA 解 DownUnderCTF 2023 的入门逆向题。
+- [博客：逆向工程的工业革命](https://rea.tools/blog/touhou-reconstruction) - 作者 N0zoM1z0（同时参与 REA 开发）复盘东方 Project 复原的工作流程。文章强调复原工作多由 Agent 配合 IDA / Ghidra 完成，REA 只提供其中的分析证据，不应把所有结果都归为 REA 的产出。标签：`AI 逆向`。
+- [博客：逆向工程需要更大的模型吗？](https://rea.tools/blog/reverse-engineering-models) - 用东方复原中的实例讨论模型能力与专用化，并提出一个对比实验的设计。文中没有报告测量结果。标签：`AI 逆向`。
+
+## 社区案例：用 REA 做出来的东西
+
+> 每个条目的标签说明证据来源。仓库 Star 数每天都在变，因此这里不再列出。
+
+### 经典游戏复原
+
+- [N0zoM1z0/dx-ball](https://github.com/N0zoM1z0/dx-ball) - `REA` 复原英文版 DX-Ball 1.07 的 C/C++ 代码，README 写明用了 REA。这是官方案例对应的完整仓库，作者同为 REA 的合作开发者。Alpha，MIT。
+- [N0zoM1z0/th04](https://github.com/N0zoM1z0/th04) - `REA（官方案例）` 《东方幻想乡》PC-98 版源码复原，基于 ReC98 和 Turbo C++ 4.0J 编译比对。README 未提 REA，REA 的用法见上方官方案例。MIT。
+- [N0zoM1z0 的东方 Project 复原系列](https://github.com/N0zoM1z0?tab=repositories) - `AI 逆向` 用 Agent 工作流复原的 [th08](https://github.com/N0zoM1z0/th08)、[th105](https://github.com/N0zoM1z0/th105)、[th095](https://github.com/N0zoM1z0/th095)、[th09](https://github.com/N0zoM1z0/th09)、[th10](https://github.com/N0zoM1z0/th10)、从源码移植到浏览器的 [th08-web](https://github.com/N0zoM1z0/th08-web)，以及统一管理这些工程的 [touhou-reconstruction-factory](https://github.com/N0zoM1z0/touhou-reconstruction-factory)。这些 README 都没有提到 REA，用的是 Codex / GPT-web 加 IDA MCP 或 Ghidra。
+- [ucodia/desktop-games-nostalgia](https://github.com/ucodia/desktop-games-nostalgia) - `REA` 把 2000 年 Gemtree《Desktop Games》移植到 macOS 和浏览器，用 Claude Code + REA + Ghidra 复原图像压缩编码、素材格式和定时器。仓库未附许可证。
+- [tuunanet/rea-ski-or-die-reconstruction](https://github.com/tuunanet/rea-ski-or-die-reconstruction) - `REA` 用 Rust + SDL2 重写 1990 年 MS-DOS 游戏《Ski or Die》的雪球大战小游戏，素材从你自己的游戏副本中提取。MIT 或 Apache-2.0。
+- [Moxnatiy/OpenBattlefield2](https://github.com/Moxnatiy/OpenBattlefield2) - `REA` 用 C++20 clean-room 重实现《战地 2》的 Refractor 2 引擎。REA 用法写在 CLAUDE.md 和 `tools/rea.sh` 中，README 未提及；需要原版游戏。MIT。
+- [OpenRsG/GunZRs](https://github.com/OpenRsG/GunZRs) - `REA` 用 Rust + Bevy 重写《GunZ: The Duel》，读取 Steam 安装的原版资源。原版可执行文件有加壳，REA 在移植中的作用有限。Apache-2.0。
+- [a-barzanti/ai-rebuilds](https://github.com/a-barzanti/ai-rebuilds) - `REA` 社区项目，把停止更新的游戏复原到浏览器中。贡献者用 REA 写出规格，再据此构建。规则禁止提交原版游戏文件。MIT。
+- [mesflit/scp-cb-remaster-godot-android](https://github.com/mesflit/scp-cb-remaster-godot-android) - `REA` 把免费同人游戏《SCP: Containment Breach Remaster》0.5.0 原生移植到 Android（Godot 4.6）。先用 REA 6.10.1 分析 `CB-Remaster.exe` 及其 .NET 程序集，证据 JSON 放在 `analysis/`。目前做了三个区域和四个 SCP。仓库附带压缩后的原版素材。CC BY-SA 3.0，与原作相同。
+
+### 桌面应用与工具复刻
+
+- [michaelshimeles/paper-rs](https://github.com/michaelshimeles/paper-rs) - `REA` 用 REA + Claude Code 研究 Paper 桌面应用的行为后，以 Rust（wgpu + egui）重写的无限画布设计工具，README 称为"clean-room 风格"。MIT 或 Apache-2.0。
+- [michaelshimeles/rec-rs](https://github.com/michaelshimeles/rec-rs) - `REA` 用 REA 和 Claude Code 研究 OBS Studio 的架构与行为后写的 Rust macOS 录屏工具。OBS 本身是 GPL-2.0 开源软件，README 称只研究了架构。
+- [michaelshimeles/terminal-rs](https://github.com/michaelshimeles/terminal-rs) - `REA` Bloomberg 风格的 Rust 交易终端。图表交互参考了用 REA 网站模式对 TradingView 公开页面的被动观察。仓库未附许可证。
+- [az9713/wispr-flow-rea-teardown](https://github.com/az9713/wispr-flow-rea-teardown) - `REA` 拆解 Wispr Flow 的语音采集、转写和粘贴流程。每条结论标注"已证实、推断或隐藏"，再用 64 行代码在本地重建精简版。README 未提 morluto/rea，流程参考了一个教程视频。无许可文件。
+- [iammukeshm/hexgrab](https://github.com/iammukeshm/hexgrab) - `REA` 用 REA 研究 PowerToys 取色器的已发布二进制，然后写出的 .NET 10 小工具。MIT。
+- [AdamLinCodes/AdamTerm](https://github.com/AdamLinCodes/AdamTerm) - `REA` 用 REA 研究 Ghostty 后做的极简 macOS 终端，基于 SwiftTerm。仓库未附许可证。
+- [jangtrinh/design-os-studio](https://github.com/jangtrinh/design-os-studio) - `REA` 独立的桌面设计工作室，可读写 Figma 的 .fig 格式（fig-kiwi 容器，写出 version 106），并在本地重实现编辑器行为，附带 stdio MCP 服务器（39 个工具）。README 未提及 REA；公开规格写明使用了 `rea`（morluto/rea 6.7.0），见 [E1-4](https://github.com/jangtrinh/design-os-studio/blob/df14c593e86edcc039adc2c67067bf8db64e9e84/docs/specs/v0.6/E1-4-styles-hold-variable-aliases.md)。仓库是 **source-available（PolyForm Shield 1.0.0），不是开源协议**。
+- [JimLiu/baocut](https://github.com/JimLiu/baocut) - `REA` 宝玉（[@dotey](https://x.com/dotey/status/2109151666020794711)）用 REA 分析 Claude Slides 的网页前端，再用 Claude Code 重写编辑器。README 未提 REA，REA 的说明在作者帖子里。仓库是 **source-available（BaoCut Community License 1.0），不是开源协议**。
+- [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) - `REA` 逆向 Axure RP 的 `.rp` 原型文件格式，提供 CLI 和 MCP，让 AI 读写原型。REA 的使用说明在作者回复中，README 未提。目前只在 macOS 和 Axure RP 11 上验证过。MIT。
+- [wquguru/cameo](https://github.com/wquguru/cameo) - `待核实` 链接的仓库是作者自己开发的原创桌面宠物应用，不是 REA 的产出。据作者的后续帖子，REA 用于产出伪代码，再由 Claude Code 还原交互，但重建源码未公开。Apache-2.0。
+- [lxistired/ledger-reborn](https://github.com/lxistired/ledger-reborn) - `REA` 用 REA 研究 QuickBooks Desktop for Mac 2024 试用版后，独立实现的本地记账应用，有早期预览版。REA 的说明见 [REA 讨论 #2198](https://github.com/morluto/rea/discussions/2198)。MIT。
+- [KarlssonChristoffer/DiskLens](https://github.com/KarlssonChristoffer/DiskLens) - `REA` 仿 WinDirStat 的 Windows 11 磁盘分析工具，由 Claude Code 编写。作者先用 REA 研究了已安装的 WinDirStat 2.5.0 二进制。作者称代码未经审阅，视为实验性项目。协议为 GPL-3.0-or-later：`crates/core/src/treemap.rs` 与 `palette.rs` 直接移植了 WinDirStat 2.5.0 的 GPL-2.0-or-later 代码，因此这是 GPL 衍生作品而非 clean-room 复原，README 本身也是这么写的。
+- [yazzang-homelab/blender-agent-sdk](https://github.com/yazzang-homelab/blender-agent-sdk) - `REA` 纯 Python SDK，让 AI Agent 直接驱动 Blender，不走 MCP。设计依据是用 REA + Ghidra 对剥离后的 174 MB Blender 5.2.2 二进制做的完整分析，约 70 分钟处理了 301,393 个函数，结果再与 v5.2.2 源码交叉核对。GPL-3.0-or-later。
+- [E2-Veera/calendar-reconstruction](https://github.com/E2-Veera/calendar-reconstruction) - `REA` 用 Swift/SwiftUI 复刻 macOS 日历的概念验证：月、周、日、年视图，事件、多日历和搜索。行为依据来自对 Calendar.app 的 REA 分析（rea-agents 6.5.0），摘要在 `evidence/rea/`。README 说明不含苹果的代码和素材，也没有提交提取出的资源文件。No license file。
+- [soyrochus/mucrab](https://github.com/soyrochus/mucrab) - `REA（部分）` 把 muCommander 的文件管理功能（本地、ZIP、SFTP 浏览，复制、搜索、查看器、标签页）从已发布的 Java 二进制移植到 Rust。固定版本的 REA 6.5.0 负责清点 JAR 内容、核对类指纹；方法还原用的是 CFR 和 `javap`，不是 REA。实验性。GPL-3.0。
+- [devtechedge/feature-heist](https://github.com/devtechedge/feature-heist) - `REA` 把 REA 的分析输出变成单个功能的净室 TypeScript 重写，并逐一和原版对照测试：MIT 许可的 Electron 应用里的 Markdown 切换、从字节码还原的 WETH9 合约、从 HAR 抓包还原的 npm 搜索客户端、从 .NET 程序集还原的 Humanizer 数字转英文，以及经 Ghidra 从原生 ELF 还原的一个函数。REA 证据会存档并记录哈希，每个重写都有差分测试。MIT。
+
+### 硬件、协议与驱动
+
+- [a-funk/open-appleremote](https://github.com/a-funk/open-appleremote) - `待核实` 让初代 Apple TV Siri Remote 在 Linux 上通过蓝牙工作。纯 Python 标准库，MIT。README 和原帖都没有说明使用了哪种工具，不能判定为 REA 或其他 AI 工具。
+- [grisuno/VSL-DSP](https://github.com/grisuno/VSL-DSP) - `REA（部分）` PreSonus AudioBox VSL 系列声卡的 Linux 内核模块。仓库创建于 REA 出现之前。部分 DSP 改进的厂商参考结论（如增益寄存器与 -144 dB 底噪）借助 LazyOwn 的 `rea` 插件得出，并非整个协议分析都由 REA 完成。GPL-3.0。
+- [Slyvan25/OpenGHub](https://github.com/Slyvan25/OpenGHub) - `手工逆向` Linux 原生的罗技 G HUB 替代品，通过 HID++ 2.0 协议直接与外设通信。README 和代码中没有 AI 或 REA 的说明；逆向依据是抓包和设备文档，见仓库 `docs/lighting.md`。MIT。
+- [cudanexus/vd-streamer-linux](https://github.com/cudanexus/vd-streamer-linux) - `REA` 用 Claude Code + REA 分析 Virtual Desktop Streamer 的官方安装包，复用协议库、替换 macOS 平台层，做出 Linux 版。README 写明尚未在真实头显上验证，只测试过模拟头显。MIT。
+- [bitwisecook/quicken-2002-dumper](https://github.com/bitwisecook/quicken-2002-dumper) - `REA` 用 Python 把 Quicken 2002 的 QDF v3 数据库及几种配套文件导出成 SQLite，不装 Quicken 也能读旧账本。README 写明借助 `reverse-engineer-anything` 和 AI 完成。结论用页校验和、记录校验和加密测试向量核对过，但还没有和可信的 Quicken 导出结果对照。公有领域（Unlicense）。
+- [Shirozo/xid8300-linux](https://github.com/Shirozo/xid8300-linux) - `REA` Matica XID8300 / XID8100 证卡打印机的 Linux CUPS 过滤器、网络后端和 PPD。README 写明由 Claude Code 驱动 REA 分析 Windows 驱动、还原 TCP 协议，再写出驱动；已在 XID8100 上打印成功，很多选项尚未实测。不含厂商代码。GPL-2.0-or-later。
+- [nicolvus/a6000-fw-decomp](https://github.com/nicolvus/a6000-fw-decomp) - `REA（Agent 说明）` 🇪🇸 逆向 Sony A6000 固件 3.21，实现全电子快门。2 字节补丁让真机静音拍摄成功；之后一个版本让相机无法开机，后经 SWD 救回。README 没写用的工具，仓库的 AGENTS.md 要求 Agent 先用 REA、Ghidra 作备用。实验性，只在一台相机上测过。MIT。
+
+### 安全分析与评测
+
+- [NullLabTests/OpenBSD_netcat_REA](https://github.com/NullLabTests/OpenBSD_netcat_REA) - `REA` 用 REA + Ghidra 对 Ubuntu 打包的 netcat-openbsd 1.234-1 做静态分析，附 JSON 产物和方法说明。MIT。
+- [az9713/REA-demo](https://github.com/az9713/REA-demo) - `REA` 用 REA 分析自己的安装包，先做可证伪的预测，再对照源码自评，记录了出错的地方。无许可文件。
+- [REA 讨论 #1406：Next.js + Stripe 应用的外部泄露检查](https://github.com/morluto/rea/discussions/1406) - `REA` 用网站模式从外部检查自己的线上应用，再与源码对照。MIT。
+- [REA 讨论 #2254：剥离符号的 bzip2](https://github.com/morluto/rea/discussions/2254) - `REA` 把 REA 对剥离版二进制的分析结果，与未剥离的构建和源码逐条对照。MIT。
+- [UnknownHacker1/rea-groundtruth](https://github.com/UnknownHacker1/rea-groundtruth) - `REA` 把 REA 的报告与代码中的真实情况逐项比对，为它的盲区提供一键复现脚本。MIT。
+- [dagoSte/rea-safe-agents](https://github.com/dagoSte/rea-safe-agents) - `REA` 把 REA 与接收结果的 Agent 分别关进两个受限 Docker 容器：无网络、只读根文件系统、不给 capability、不挂 Docker socket，Agent 一侧零主机挂载。只通过白名单开放 REA 207 个工具中的 27 个，且只把经过哈希批准的冻结副本交给 REA。固定 REA 6.7.0、Ghidra 12.1.4、JADX 0.7.1。Linux 与 macOS 已验证，Windows 仍是实验性。MIT。
+- [lalbers/agent-sandbox](https://github.com/lalbers/agent-sandbox) - `REA` 把 Claude Code 和 REA 放进无 root 的 Podman，或每条命令一个 libkrun 微虚拟机，用来分析不可信的二进制。威胁模型假设样本能同时攻破 Agent 和 REA，所以它们看不到你没挂载的主机路径，也没有自己的网络出口。只在 Fedora 44 + SELinux 上测试过。MIT。
+- [Junhan2/reaproof](https://github.com/Junhan2/reaproof) - `AI 逆向` 评估你发布的应用对 REA 这类 Agent 暴露到什么程度，并修掉能修的部分：带着原始源码的 source map、服务端密钥、`.env` 的值、混进构建产物的 `.git` 目录。用自带的 "rea risk" 等级给出结论，并在 22 个框架测试应用上用 `aapt`、`dexdump`、`readelf`、`otool`、`@electron/fuses` 交叉核对计数。MIT。
+- [MockirDev/antirea](https://github.com/MockirDev/antirea) - `AI 逆向` 防守方的工具：在 Agent 最先读取的指令文件里放"停止"指令，再加终端 shim 和构建加固。只对遵守这些文件的 Agent 有效，README 没有给出实测数据。MIT。
+- [qybaihe/bla](https://github.com/qybaihe/bla) - `REA` 针对 REA 的防护加固，用于你自己发布的产物：植入诱饵，把产物推过 REA 文档里写明的资源上限，同时保持运行行为不变。README 把用真实 REA 跑出的结果（ASAR、WASM、Go、EVM、PCAP、SQLite、模型文件等格式触发容量或预算错误）和基准测试里的 token 与费用数字分开写明，后者是内部估算。基于 Ghidra 的路径没有测试。MIT。
+- [i098/ReClarity](https://github.com/i098/ReClarity) - `REA` 与 BLA 针锋相对：一套技能和工具，扫描陷阱形态、清理副本、在沙箱中实际运行验证，让 REA 在经过 BLA 加固的构建上继续工作。录制的测试里，单用 REA 3 题答对 0 题，REA + ReClarity 答对 3 题；README 说明这只是一次运行、一个模型、一个 BLA 种子，而且自动触发还不能用。MIT。
+- [davepartner/anti-reverse-engineer-anything](https://github.com/davepartner/anti-reverse-engineer-anything) - `AI 逆向` AREA，又一个针对 REA 及其调用的工具（Ghidra、Frida、LLDB、DevTools 等）的防护工具包：去掉构建产物里泄露的信息、关闭调试通道，并提供混淆和反调试。README 没有给出实测数据。MIT。
+- [KoNit-K/papertrade-research](https://github.com/KoNit-K/papertrade-research) - `REA` 对 HyperEVM 上的永续合约协议 Papertrade 的独立研究：前端流程、合约字节码、费用、清算和 PAPER 奖励规则。REA 用来对照客户端与合约，同时参考官方文档和公开代码。研究预览版，中英双语。Apache-2.0。
+
+## 同一波浪潮：未写明使用 REA 的 AI 逆向项目
+
+这些项目与 REA 同期在 X 和 GitHub 上走红。它们的 README 没有写明使用了 REA，收录在这里作为背景参考。
+
+- [storytold/photocraft](https://github.com/storytold/photocraft) - `重写` ArtCraft 社区用 Rust 重写的 Photoshop 式图像编辑器，README 称"clean-room：只根据公开规格和观察到的行为实现"，目前是早期 alpha。Star 数 5.9 万，双协议 MIT OR Apache-2.0。
+- [storytold/wordcraft](https://github.com/storytold/wordcraft)、[gridcraft](https://github.com/storytold/gridcraft)、[vectorcraft](https://github.com/storytold/vectorcraft)、[filmcraft](https://github.com/storytold/filmcraft)、[lightcraft](https://github.com/storytold/lightcraft)、[pdfcraft](https://github.com/storytold/pdfcraft)、[deckcraft](https://github.com/storytold/deckcraft)、[cadcraft](https://github.com/storytold/cadcraft)、[effectcraft](https://github.com/storytold/effectcraft)、[designcraft](https://github.com/storytold/designcraft)、[soundcraft](https://github.com/storytold/soundcraft)、[figcraft](https://github.com/storytold/figcraft) - `重写` 同系列的各款办公、设计和媒体软件重写，多数仍为 alpha 或 pre-alpha。WordCraft 的 AGENTS.md 明确禁止反汇编 Word 程序，属于黑盒重写，不是逆向。只有 FilmCraft 的 docs 写明"largely built by" Agent。同系列还有 [ArtCraft](https://github.com/storytold/artcraft) 本身（一个已有的 AI 创作应用，不是重写）。双协议 MIT OR Apache-2.0。
+- [AsyncFinn/rook](https://github.com/AsyncFinn/rook) - `重写` 用 Rust 重实现 Roblox 引擎，以 Studio 录制结果做一致性测试。早期开发中，Apache-2.0。
+- [tallowmere/free-heroes4](https://github.com/tallowmere/free-heroes4) - `重写` C++23 重实现《魔法门之英雄无敌 IV》引擎，需要 GOG 原版文件，尚未完成。GPL-3.0。
+- [designgears/wine-uwp](https://github.com/designgears/wine-uwp) - `AI 逆向` 扩展 Wine，让 Shapr3D 等 Windows 商店应用在 Linux 上运行。它不是 clean-room 重实现：会打补丁并使用微软自己的组件。Claude 辅助的说法来自作者的 X 帖子。仓库未附许可证。
+- [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) - `AI 逆向` 给 Claude Code / Codex 用的 Mod 工具集，用 AI 分析游戏引擎和素材格式，制作跨游戏的内容 Mod（例如把 Minecraft 角色放进 GTA V）。这是对你自己拥有的游戏做 Mod，不是重写游戏。MIT。
+- [Firefighter：DOS 二进制到 Rust](https://x.com/esrtweet/status/2106983467141509385) - `AI 逆向` Eric S. Raymond 用 AI 从老 DOS 游戏的二进制中恢复 Pascal 逻辑，再转写为 Rust。作者称工作完成于几个月前，10 月 5 日只是分享日期。未找到公开代码。
+- [《现代战争 2》多 Agent 反编译](https://x.com/momo5502/status/2108886652391141721) - `AI 逆向` 作者称 17 个 Agent 协作约三个月，83% 的函数达到字节级匹配。代码不公开。
+- [ruguevara/zx-reaper](https://github.com/ruguevara/zx-reaper) - `AI 逆向` 一套 Agent 工具（Claude Code 或 Codex），把 ZX Spectrum 48K 游戏变成可逐字节重建的带注释汇编，再分阶段移植到 Python，每一阶段都以上一阶段为基准测试。借鉴了 REA 的证据规范，但没有使用 REA。无许可证文件。
+- [b-nnett/grok-bot-0.18-reconstructed](https://github.com/b-nnett/grok-bot-0.18-reconstructed) - `手工逆向` 把 Grok Bot 0.18.0 macOS 版的运行时（Electron 宿主、协调器、协议）重建成可读的 TypeScript，并能重新打包成可运行的应用。保留了原版压缩过的前端，另加了 Cursor、Claude Code、Codex、OpenRouter 的推理路由和可选的本地 Docker 沙箱。README 没有说重建用了什么 AI 工具。仓库未附许可证，NOTICE.md 写明不授予任何上游许可，仓库还用 Git LFS 保存了原版安装包。作者已将仓库归档（只读）。
+- [RongleCat/grok-bot-sdk](https://github.com/RongleCat/grok-bot-sdk) - `手工逆向` 非官方 Node.js SDK，复现 Grok Bot 0.78.1 桌面客户端的登录、读取、发送和回复流接口。不是 xAI 或 Cursor 的产品。MIT。
+- [ArvinYin1/grokbot-animation-anatomy](https://github.com/ArvinYin1/grokbot-animation-anatomy) - `手工逆向` Grok Bot 头像动画引擎的可交互讲解页，来自对应用 `app.asar` 的静态分析：逐行移植的引擎与原版逐帧对照，另附提取出的动画数据（53 种状态）。仅供学习，提取的数据归原作者所有。MIT。
+- [jeremy-prt/bloub](https://github.com/jeremy-prt/bloub) - `重写` 用 SVG 复刻 x.ai bot 头像的 14 种状态，所有常数都从参考视频里逐帧量出，没有取自应用本身。MIT 只覆盖代码，不覆盖设计。
+
+## 静态重编译：把游戏翻译成原生程序
+
+静态重编译是提前把游戏的机器码翻译成 C 或 C++，再编译成原生程序，运行时不需要模拟器。2026 年 10 月底以来出现了一批这样的移植，大部分代码由 AI 编程 Agent 写成，所以收在这里。它们都不附带游戏文件：游戏要在你自己的电脑上、用你自己合法导出的副本构建，构建结果不能分享。主机厂商过去曾对模拟器项目采取法律行动，请先读[合规与争议](#合规与争议)。AI 参与的证据来自项目 README，或注明的提交记录（Co-Authored-By）。Star 数为 2026-11-19 的数据。另有 60 个按设备整理的 Switch 和 Switch 2 移植，见[其他列表](#其他列表)里的姊妹清单 awesome-switch-recomp。
+
+- [seedds/nxnative](https://github.com/seedds/nxnative) - `AI 逆向` 让你自己的 Switch 和 Switch 2 游戏在 Apple 芯片的 Mac、iPhone 和 iPad 上原生运行：NSO 重写器、Horizon HLE 宿主，NVN 在 Metal 上重建，一个脚本把游戏打包成 Mac 应用或未签名 IPA。仓库有 AGENTS.md 和面向 Agent 的调试指南，部分提交由 Claude 共同署名。约 1.6 万 Star。MIT。
+- [jhaizhou-ops/S2Arm](https://github.com/jhaizhou-ops/S2Arm) - `AI 逆向` 把 Switch 游戏重写成原生 ARM64，跑在 iPhone、iPad 和 Mac 上，图形直通 Metal，整个游戏库放在一个应用里；Mac 和 Windows 都有图形启动器，也可以交给 AI 助手操作。基于 nxnative 和 Ryujinx。约 7,300 个提交中有 3,000 多个由 Claude 共同署名，并有一份 [LLM 使用政策](https://github.com/jhaizhou-ops/S2Arm/blob/main/LLM_POLICY.md)。游戏和密钥需自备。约 3,700 Star。Apache-2.0。
+- [valentderah/totk-pc-recomp](https://github.com/valentderah/totk-pc-recomp) - `AI 逆向` 《塞尔达传说：王国之泪》重编译为原生 Windows 和 Linux x86-64 程序，使用 Vulkan 渲染。README 说大部分代码和文档由 Claude Code 在维护者指导下写成。它的 AArch64 到 C 的转换器是后来好几个移植的基础。约 7,700 Star。MIT。
+- [adriadam10/mkw-recomp](https://github.com/adriadam10/mkw-recomp) - `AI 逆向` 《马力欧卡丁车 世界》（Switch 2）重编译为原生 Linux 和 Windows 程序：AArch64 提前翻译成 C，NVN2 在 Vulkan 上重新实现，SM86 着色器翻译成 SPIR-V。README 的 "How it was made" 写明大约十天里大部分代码由 Claude 写成，每个改动都经过测量或测试。仍在早期：部分菜单还要修，没有联机。约 1,500 Star。MIT。
+- [sostenesfreitas/ocarina-recomp](https://github.com/sostenesfreitas/ocarina-recomp) - `AI 逆向` 🇧🇷 《时之笛》（Switch 2 重制版）在 Windows 上原生运行，用你自己的副本构建。仓库有 CLAUDE.md，一半以上的提交由 Claude 共同署名。实验性质，只在一台电脑上测过；2026 年 11 月起作者推荐改用 Hookshot 移植来玩，本仓库保留为葡萄牙语答疑点。约 1,200 Star。GPL-3.0。
+- [pixl27/ProjectReLink](https://github.com/pixl27/ProjectReLink) - `手工逆向` Switch 2 版《时之笛》重制版的另一个原生 Windows 重编译，只支持一个确定的游戏版本，安装器会在你的电脑上用 10 到 45 分钟构建游戏。README 没有提到任何 AI 工具。约 470 Star。GPL-3.0-or-later。
+- [sp00nznet/ps3recomp](https://github.com/sp00nznet/ps3recomp) - `AI 逆向` 把 PlayStation 3 游戏（PPU 和 SPU 代码）静态重编译成原生 PC 程序所需的运行库、系统桩和分析工具。数百个提交由 Claude 共同署名。约 700 Star。MIT。
+- [bc160201983/GoW-Ascension-Recomp](https://github.com/bc160201983/GoW-Ascension-Recomp) - `AI 逆向` 《战神：升天》（PS3 欧版光盘 1.00）基于 ps3recomp 重编译为原生 Windows 程序，Direct3D 12 渲染，多人模式走社区自建服务器。几乎所有提交都由 Claude 共同署名。作者已表示无法继续维护。约 190 Star。移植本身的代码为 MIT，启动器中有一个文件是 GPL-2.0。
+
+## 行为对照式重写
+
+每一步都和原程序录下来的行为做对照的重写，Agent 不会越改越偏。同样的思路也见于[同一波浪潮](#同一波浪潮未写明使用-rea-的-ai-逆向项目)里的 rook（以 Roblox Studio 录制结果做测试）和 zx-reaper，以及[桌面应用与工具复刻](#桌面应用与工具复刻)里给每个基于 REA 的重建都跑差分测试的 feature-heist。
+
+- [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) - `重写` 把应用一块一块地重写成 Rust：先录下原来的 Node.js、Python、C、Go、Ruby 或 Java 程序返回什么、抛出什么，由你的编程 Agent 写 Rust，每一块都要和录制结果逐一回放对照通过才继续，直到整个应用变成纯 Rust。代表案例是 Prettier 的 Rust 移植，17,224 次录制运行逐字节一致，快约 19 倍。支持 Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode。重写的是你手里有源码的程序，所以不算逆向；它只能发现录制覆盖到的差异。约 4,400 Star（2026-11-19）。MIT。
+
+## 插件与集成
+
+- [zhaofeng130/dsh-rea](https://github.com/zhaofeng130/dsh-rea) - DeepSeek Harness 适配器，在每个会话中注册 REA Skill 以及 `rea` / `rea_doctor` 工具。
+- [ya123-4/rea-dsh-plugin](https://github.com/ya123-4/rea-dsh-plugin) - DeepSeek Harness 插件，安装后把 REA MCP 注册为 `mcp__rea__*` 工具并附带 Skill。
+- [sheilacraig/dsh-rea-mcp](https://github.com/sheilacraig/dsh-rea-mcp) - 纯配置的 DeepSeek Harness bundle，用内置 MCP 客户端挂载 REA。
+- [Fanqi89/dsh-rea](https://github.com/Fanqi89/dsh-rea) - 纯配置的 DeepSeek Harness 插件包，挂载 REA 的 MCP 服务器，附 Windows、macOS、Linux 和 WSL 的一键配置脚本，以及逐版本兼容性审计。MIT。
+- [cognixws/picode-rea](https://github.com/cognixws/picode-rea) - PiCode 扩展，只启用 REA 的静态分析工具。当前版本固定为 rea-agents 6.1.0，最新为 6.7.0。
+- [pablodiazjorge/rea-casebook](https://github.com/pablodiazjorge/rea-casebook) - Claude Code mod，实时记录 REA 返回的证据，要求结论必须引用真实的 `evidence_id`，可导出 Markdown。
+- [laaielichter/reverseport](https://github.com/laaielichter/reverseport) - 把逆向结果移植到 Godot、Unity、Unreal、three.js 的 CLI + MCP。**注意**：README 写明其深度分析引擎"基于 REA"，THIRD_PARTY_NOTICES 也称 REA 代码以 MIT 授权，它更像是 REA 的衍生版本，而不是独立工具。
+- [Hubupup/REA-ReverseEngineerAndroid](https://github.com/Hubupup/REA-ReverseEngineerAndroid) - 基于 REA 6.8.0 的 Android 专用硬分支，提供 117 个 MCP 工具，覆盖 APK、设备状态、运行时行为和原生库。从自己的源码构建，不跟随 `rea-agents` npm 包更新，但沿用了 REA 的标识符。MIT。
+- [Nowng/rea-mcp](https://github.com/Nowng/rea-mcp) - LM Studio 插件，封装原版 REA MCP Server，方便接本地模型。运行时会克隆 REA。
+- [sickpyramid/ReaFuse](https://github.com/sickpyramid/ReaFuse) - 基于 REA 拆解两个 JS/TS 源码项目、融合它们的能力，生成新项目并验证。v0.1，Alpha。
+- [dav1dngy/era-agent](https://github.com/dav1dngy/era-agent) - 基于 REA 的逆向 Agent，加入以证据驱动的自我改进实验室。实验性，v0.1.0。
+- [alexmi256/rea-agent-docker](https://github.com/alexmi256/rea-agent-docker) - REA 的 Docker 镜像，共四个：Ghidra + Hopper 合并版，以及 ghidra、hopper、ida 单独版。IDA 镜像不包含 IDA 本身，仅支持 linux/amd64。
+- [psyb0t/docker-reverse-engineer-anything](https://github.com/psyb0t/docker-reverse-engineer-anything) - 非官方的 REA Docker 镜像，内置 JADX、Apktool 和 adb，Ghidra 按需安装，并提供 Streamable HTTP 形式的 MCP 接口，让 Agent 可以通过网络调用 REA。WTFPL。
+- [voidvenom/oh-my-rea](https://github.com/voidvenom/oh-my-rea) - 基于 REA 的终端逆向 Agent（`omr`）。指向一个应用、二进制、固件镜像或网站并提问，回答会引用它保留的证据。安装 `rea-agents` 前会先征求同意，支持 OpenAI、Anthropic 或 Gemini 的密钥。MIT。
+- [Artesiana/bridge-anything](https://github.com/Artesiana/bridge-anything) - Agent Skill：用 REA 找出没有 API 的桌面或后台软件把数据存在哪里、如何读写，再生成一个提供 REST、MCP 和 CLI 的小型桥接服务供你的应用调用。第一步先确认你持有许可、有权这样做，写入只走软件自身使用的路径。MIT。
+- [utabk/marrow](https://github.com/utabk/marrow) - REA 的桌面图形界面，支持 macOS、Windows 和 Linux（原名 REA Studio）。原生二进制在经典的代码浏览器里打开，有反汇编列表、反编译、函数图和符号树，每个 REA 工具都有自己的表单。界面上的内容全部来自 REA 的返回结果，运行的是你自己安装的 REA。独立项目，MIT。
+- [JuanDiegoRuiz22/ReaAgents](https://github.com/JuanDiegoRuiz22/ReaAgents) - 🇪🇸 在 Windows 上给 Claude Code 隔离安装 `rea-agents` 6.8.0，所有组件按哈希固定版本：便携 Node、隔离启动器、只在项目级注册 MCP、严格的 Claude Code 权限、网络监控，并附固定版本的安全审计。非官方，MIT。
+- [ahmedmetered/anyrea](https://github.com/ahmedmetered/anyrea) - 把 REA 的 MCP Server 注册到任何读取 MCP 配置的 Agent，并把工作流 Skill 装进任何读取 `SKILL.md` 的 Agent。Node 版本不受支持时只给警告，不直接拒绝运行。早期版本，MIT。
+- [moonfruit/homebrew-tap](https://github.com/moonfruit/homebrew-tap/blob/main/Formula/rea-agents.rb) - 一位个人的 Homebrew tap，不是 homebrew-core 官方收录。
+- [czcdr/dsh-plugin-rea](https://github.com/czcdr/dsh-plugin-rea) - 第三方适配插件，把 morluto/rea 的 MCP 服务接入 DeepSeek Harness，提供 `mcp__rea__*` 工具。2.x 会自动安装 REA CLI、JDK 和 Ghidra。
+- [ShadowSwaps/REA-Reconstruction-Companion](https://github.com/ShadowSwaps/REA-Reconstruction-Companion) - Agent Skill，把 REA 的发现整理成复原所需的规格、架构、计划和验证步骤。
+- [aicodeking/leanrea](https://github.com/aicodeking/leanrea) - `AI 逆向` 一个 8 KB 的 Skill 文件，去掉 REA 的 MCP 层，直接用 shell 驱动同样的工具。附带 36 次运行的对照基准：相比 REA 6.5.0，墙钟时间少 38%、成本低 35%、轮次少 56%、token 少 60%，准确率相同，而占用上下文只有 34.5k token（REA 为 400.7k）。注意事项：每组只有 3 次重复、一个模型、一台机器，两组都没有安装 Ghidra、Hopper 和 JADX。MIT。
+- [nesaon03/XYREVERSE](https://github.com/nesaon03/XYREVERSE) - `AI 逆向` 覆盖 IDA、Ghidra、内核驱动、.NET、IL2CPP、Unreal、Frida、x64dbg 与 REA 的 Agent Skill 包。MIT。
+- [kandada/rea-python](https://github.com/kandada/rea-python) - `AI 逆向` REA 的非官方 Python 移植，作者因为自家 Python 语言的 Agent 产品需要原生集成而写。上游作者未背书。MIT。
+- [Fractal-Tess/rea-flake](https://github.com/Fractal-Tess/rea-flake) - `AI 逆向` 打包成 Nix 包的 REA。MIT。
+- [cranebeaker/coop-anything](https://github.com/cranebeaker/coop-anything) - `AI 逆向` MCP Server、操作手册和 Agent Skill，让编码 Agent 给单机游戏加上联机合作：先找现成的联机 Mod，必要时逆向游戏，用机器人测试，再打包到 Steam 上和朋友一起玩。建议搭配 REA、GhidraMCP 或 ida-pro-mcp 等逆向 MCP。每位玩家都要有自己的正版游戏，不涉及反作弊和在线服务。MIT。
+
+## 教程与深度调研
+
+- [AlicanAkyol/blindsight](https://github.com/AlicanAkyol/blindsight) - `AI 逆向` 基于 GhidraMCP/Ollama 的回归测试工具，评估初步分析结论、实际送达模型的代码覆盖率及工具写入行为。试验仅涉及两个合成 ELF 样例和一个模型；未集成 REA。Apache-2.0。
+- [REA 还是 Craft Anything？](docs/rea-vs-craft-anything.zh-CN.md) - 本列表根据两个项目自己的 README 做的对比：REA 返回证据由 Agent 决定下一步，Craft Anything 跑"研究、构建、比对"的循环，默认净室模式。
+- [ringozzt/rea-research](https://github.com/ringozzt/rea-research) - 🇨🇳 中文深度技术调研：架构、证据模型、DX-Ball 数字的真实含义、信任模型、Star 与安装量的差距，以及争议背景。仓库未附许可证，数据快照为 10-11。推荐先读。
+- [pablodiazjorge/rea-lab](https://github.com/pablodiazjorge/rea-lab) - 🇪🇸 Windows + Ghidra 环境下的 REA 搭建、练习题和工具评测。五项预注册研究、共 482 次运行，是本列表中最有决策价值的一组证据。研究 1：Claude Code 有无 REA 解出的题目数相同（30 题中 28 题），但使用 REA 时每次运行约慢一倍、花费更高。研究 2：在更难的二进制上，不使用 REA 时 24 次中解出 11 次，使用后解出 4 次，时间和花费同样约为两倍；作者标注这一差异不显著（exact McNemar，p = 0.092）。研究 3 和研究 4 也没有发现显著差异。研究 5：REA 官方 Skill 与不用 Skill 相比没有可测差异，作者改进后的版本比官方版每次运行贵 14%。结论：把 REA 用在目标明确的具体问题上，不要拿它做开放式探索。
+- [jinshi666888/rea-playbook](https://github.com/jinshi666888/rea-playbook) - 🇨🇳 动手实验：最小 Electron 靶机、带 `file:line` 引用的证据提取、MCP 探针，跑通"反编译 → 理解 → 重建"闭环。
+- [valorisa/Reverse-Engineer-Anything](https://github.com/valorisa/Reverse-Engineer-Anything) - 🇫🇷 法语非官方教学指南，含逆向工程的法律框架。
+- [REA: Reverse Engineer Anything with AI Agents & MCP（HoangYell）](https://hoangyell.com/rea-explained/) - 英文入门讲解。
+- [Reverse Engineer Anything: What the Viral REA MCP Actually Does（MindStudio）](https://www.mindstudio.ai/blog/reverse-engineer-anything-mcp) - 去掉炒作后，REA 实际能做什么。
+- [Agentic Reverse Engineering: What REA Is and How to Start（El Solitario）](https://elsolitario.org/en/2026/10/10/rea-reverse-engineering-for-coding-agents/) - 上手教程。
+- [How To Use REA To Clone Any Software In Minutes（Eric Tech，YouTube）](https://www.youtube.com/watch?v=FnB9tHKBJXQ) - 视频教程。
+- [inematds/rea-engenharia-reversa](https://github.com/inematds/rea-engenharia-reversa) - 🇧🇷 有葡语、英语和西语三个版本的 REA 指南，包含链接、案例、客观评估和实际测试。
+- [ZooHero500/reatool](https://github.com/ZooHero500/reatool) - 非官方的 REA 教程与对比，讲如何在编码 Agent 中安装和使用。与 morluto 无关。
+- [JoasASantos/REA-Prompts](https://github.com/JoasASantos/REA-Prompts) - REA 提示词合集，覆盖原生二进制、固件、游戏、Android、Electron 和网站。其中的复刻类提示词按 clean-room 方式写，授权和破解研究类提示词只要求记录分析结果，不做绕过。MIT。
+
+## 相关 MCP 逆向工具
+
+REA 编排的底层工具，或同类的"给 Agent 用的逆向工具"。
+
+- [mrexodia/ida-pro-mcp](https://github.com/mrexodia/ida-pro-mcp) - 把 IDA Pro 接入大模型的 MCP Server。REA 的 IDA Pro 支持基于它。作者现在推荐使用官方的 [HexRaysSA/ida-mcp](https://github.com/HexRaysSA/ida-mcp)。
+- [0xshlomil/ida-free-mcp](https://github.com/0xshlomil/ida-free-mcp) - REA 的 IDA Free 原生桥接方案，见 REA 的 `docs/ida-provider.md`。
+- [LaurieWired/GhidraMCP](https://github.com/LaurieWired/GhidraMCP) - Ghidra 的 MCP Server。REA 直接调用 Ghidra 的 `analyzeHeadless`，不经过这个项目，二者是同类工具。
+- [storytold/craft-anything](https://github.com/storytold/craft-anything) - `AI 逆向` Craft Anything，出自做 Craft 系列应用的 ArtCraft 团队：纯 Rust 引擎，约 320 个检查工具（原生程序、.NET、Java、Android、Electron、网站、固件、游戏文件），每个都是 CLI 命令和 MCP 工具。它比分析多走一步：先研究目标，再让编码 Agent（首选 Claude Code）建新项目，然后和原版逐项比对，最后交付。默认是净室模式，只看访客能看到的内容；Deep 模式会读代码和文件，装了 Ghidra 时也会用。README 未提 REA，对比见 [REA 还是 Craft Anything？](docs/rea-vs-craft-anything.zh-CN.md)。早期 alpha，2026-10-31 创建。MIT 或 Apache-2.0。
+- [Fanqi89/dsh-craft-anything](https://github.com/Fanqi89/dsh-craft-anything) - DeepSeek Harness 插件，把本地 Craft Anything CLI 接成 `mcp__craft__*` 工具，可切换净室模式和深度模式。作者也做了 REA 的插件包 Fanqi89/dsh-rea。MIT。
+- [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) - `AI 逆向` 给 Claude Code、Codex 用的技能和 CLI，逐镜头拆解视频：判断每个镜头是实拍、AI 生成还是代码生成，反推提示词，并给出复刻方案。**虽然名字带 REA，但和 morluto/rea 无关**，它分析的是视频而不是软件。Apache-2.0。
+- [N0zoM1z0/touhou-reverse-engineering](https://github.com/N0zoM1z0/touhou-reverse-engineering) - `AI 逆向` 基于 IDA Pro + Codex 的逆向笔记，以证据为先，记录运行时补丁等实验。README 未提 REA。
+- [emirmrkaljevic/usb-rea](https://github.com/emirmrkaljevic/usb-rea) - `AI 逆向` USB 协议逆向的 MCP 服务器和 CLI：一边使用设备的 Windows 厂商软件一边抓包（pcap/pcapng），它解码传输、推断命令结构并生成 Linux 用户态驱动。**虽然名字带 rea，但和 morluto/rea 无关**。MIT。
+- [planners1490/area](https://github.com/planners1490/area) - `AI 逆向` 防御方向的 Agent Skill 和离线 Python CLI（Anti-Reverse Engineering Anything），检查你自己的 Mach-O、ELF、PE 构建产物：符号和工具链路径泄露、被编译器优化掉的混淆、签名与可移植性问题，以及 README 里二进制撑不起来的说法。不使用 REA。MIT。
+
+## 其他列表
+
+- [AIshihzong/awesome-tv-debloat](https://github.com/AIshihzong/awesome-tv-debloat) - 同一维护者的姊妹清单：CleanYourTV 走红后，用编程 Agent 和其他工具给智能电视去广告、精简的 80 多个项目，按电视品牌整理，每条写明要不要 root、能不能还原。中英双语，CC0-1.0。
+- [AIshihzong/awesome-switch-recomp](https://github.com/AIshihzong/awesome-switch-recomp) - 同一维护者的姊妹清单：60 个 Switch 和 Switch 2 静态重编译和原生移植项目，很多由 AI 编程 Agent 完成，按设备（iPhone、Mac、PC、Steam Deck、Android）整理，每条写明需要哪个游戏版本。只收自备正版。中英双语，CC0-1.0。
+- [sqwu/rea-gems](https://github.com/sqwu/rea-gems) - 每天自动更新的 REA 案例库，抓取官方案例、GitHub、HN 和 Reddit。镜像克隆较多，需人工甄别。
+- [miles990/rea-case-rankings](https://github.com/miles990/rea-case-rankings) - 按统一评分标准排名的 REA 案例榜，每日更新，提供 JSON / RSS / llms.txt。原名 `rea-awesome`，已改名。
+- [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea) - 开源逆向、重实现与兼容替代品目录（[awesomerea.com](https://awesomerea.com)），不要求使用 REA。
+- [zhuyansen/awesome-ai-reverse-engineering](https://github.com/zhuyansen/awesome-ai-reverse-engineering) - AI 逆向工具列表，每个仓库都有安全评级，中英双语。
+- [DiscoverBox/awesome-ai-reverse](https://github.com/DiscoverBox/awesome-ai-reverse) - 🇨🇳 AI 辅助逆向工具清单，覆盖 MCP、Skill、插件、Agent。
+- [songshikang0111/awesome-REA-cases](https://github.com/songshikang0111/awesome-REA-cases) - 每天多次追踪 REA 与 AI 逆向公开案例。截至 2026-10-20 共 627 个案例与项目，按游戏、硬件、应用、算法分类，并标明是否确认使用了 REA。默认英文，另有中文版。
+- [Asymmetrical-1024/awsome-REA](https://github.com/Asymmetrical-1024/awsome-REA) - 🇨🇳 REA 案例合集，每条附 X 原帖截图、证据切片和验证边界。
+- [yibie/awesome-rea](https://github.com/yibie/awesome-rea) - 只收录有明确验收标准的 AI 反编译和移植案例。
+- [heaven-hm/awesome-reverse-engineered-games](https://github.com/heaven-hm/awesome-reverse-engineered-games) - 英文，AI 重建的游戏。
+- [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games) - 英文，反编译游戏，首屏即可在浏览器中直接游玩，CC0 许可。
+- [morluto/awesome-reverse-engineering](https://github.com/morluto/awesome-reverse-engineering) - 由 REA 作者本人维护的通用逆向工程工具与学习资源列表，覆盖二进制、应用、固件、文件格式与协议。按"你想做什么任务"而不是按工具分类。它自己已经跑每周一次的链接检查 CI。CC0-1.0。
+- [reacher-z/Awesome-REA](https://github.com/reacher-z/Awesome-REA) - 中英双语的逆向工程工具、复原项目、案例与研究论文目录，覆盖网站、游戏、应用、二进制、固件与通信协议，带可搜索站点和单独标注的自动化仓库索引。MIT。
+- [EnzoVezzaro/rea-faang](https://github.com/EnzoVezzaro/rea-faang) - 面向 Agent 驱动的洁净室重建产品目录：包含 193 个产品档案、候选开源替代品和可移植的构建技能。MIT。
+- [Reversed with AI](https://reversedwithai.com) - AI 辅助逆向工程项目目录（游戏、固件、协议、应用），目前已有 800 多个项目，每条记录所用模型、结果、作者报告的耗时与成本及原始来源链接。另有配置指南、新闻动态、免费免密钥的 JSON/CSV API 和可游玩的 AI 反编译游戏列表。任何人都可提交。数据以 CC BY 4.0 开放。网站出售赞助展位。不要求使用 REA。
+
+## 社区讨论与媒体
+
+- [Hacker News：Reverse engineer anything with agents, from app behavior down to native binaries](https://news.ycombinator.com/item?id=50058850)
+- [GitHub 讨论：减少 REA 工作流的 token 浪费](https://github.com/morluto/rea/discussions/1958)
+- [GitHub 讨论：Fedora 系 Linux 上的安装笔记与坑](https://github.com/morluto/rea/discussions/1435)
+- [GitHub 讨论：Linux 上的基准测试（Node 22/24/26 启动与五个本地模型）](https://github.com/morluto/rea/discussions/1998)
+- [Startup Fortune：An AI agent that reverse engineers any software just hit number one on GitHub](https://startupfortune.com/an-ai-agent-that-reverse-engineers-any-software-just-hit-number-one-on-github/)
+- [Cybersecurity News：REA Tool Connects Claude Code and Cursor to Ghidra and IDA Pro](https://cybersecuritynews.com/reverse-engineer-anything-tool/)
+- [CyberPress：New Open-Source REA Tool Lets AI Agents Reverse Engineer Software Without Source Code](https://cyberpress.org/new-open-source-rea-tool/)
+- [RuntimeWire：Matthew Berman promotes REA](https://runtimewire.com/article/matthew-berman-rea-ai-reverse-engineering)
+- [MayhemCode：REA Reverse Engineering Tool: Can AI Clone Your App's Features?](https://www.mayhemcode.com/2026/10/rea-reverse-engineering-tool-can-ai.html)
+
+更多 X 帖子、盘点、争议观点和媒体，见 [关于 REA 的帖子与报道](docs/press-and-posts.zh-CN.md)。
+
+## 合规与争议
+
+REA 走红的同时也带来不少争议，选用和传播案例时值得注意：
+
+- **clean-room 是否成立**：批评者认为，同一个 Agent 既做逆向又做重建，达不到传统 clean-room 开发要求的人员隔离。
+- **能力边界**：官方并不声称能恢复原始源码或自动克隆整个应用。DX-Ball 的 3,205 / 63 是单个函数级别的验证，不代表整款程序的克隆（见 [rea-research](https://github.com/ringozzt/rea-research) 的分析）。
+- **隐私与信任模型**：分析在本地运行，但工具结果会经 Agent 发给模型供应商；官方 SECURITY.md 也明确它不是沙箱。
+- **商业工具授权**：IDA Pro、Hopper、JEB 等商业工具必须合法取得授权，REA 不提供任何许可证。
+- **服务条款**：Anthropic、OpenAI 的服务条款禁止逆向其自家服务。这些条款不涉及逆向其他软件，但涉及 Claude Slides、Claude Code、Claude Chrome、Codex 浏览器等的案例，使用前应自行阅读条款原文。
+- **官方立场**：REA 的 DISCLAIMER.md 列出的用途包括学习、研究、互操作、软件保存、安全研究、漏洞协调披露和 CTF；同时明确不允许复制专有软件或复制其受保护的代码和资源。见 [DISCLAIMER.md](https://github.com/morluto/rea/blob/main/DISCLAIMER.md)。
+
+本列表不收录以绕过授权、复制付费功能或分发受版权保护资源为主要目的的项目。
+
+**谨防假冒下载**：GitHub 上出现了自称"REA 官方免费下载"的 zip 包仓库。REA 的官方发布渠道是 [morluto/rea](https://github.com/morluto/rea)、[rea.tools](https://rea.tools/) 和 npm 上的 `rea-agents`（`npx rea-agents setup`），不要下载来路不明的压缩包或 exe。
+
+## 贡献
+
+欢迎通过 Issue 或 PR 推荐新的项目、案例和文章。收录标准：
+
+1. 优先收录**开源**项目，并附上源码链接。没有源码的案例放在 [X 页面](docs/x-posts.zh-CN.md)。
+2. 社区案例需要在项目 README、作者帖子或官方案例中写明使用了 REA，并给出证据链接；否则放在"同一波浪潮"。
+3. 每条一行，格式为 `- [名称](链接) - 一句话说明它做了什么，并标注标签。`
+4. 不收录镜像、纯 fork，或以侵权、绕过授权为主要目的的项目。
+5. 下架请求：提交 Issue 说明项目名称和理由，我们会移除条目并保留证据存档。
+
+### 这份列表怎么保证准确
+
+- 每个 `REA` 标签都要有出处：项目 README、作者帖子或官方案例。每一条在 [REA 说法核实](docs/is-it-rea.zh-CN.md)里都有一行证据。
+- 每个 PR 都会跑 [`scripts/validate_list.py`](scripts/validate_list.py)，检查标签、许可、中英文列表是否一致、锚点、目录和已知的镜像仓库。
+- 每个 PR 和定时任务都会做链接检查（[`links.yml`](.github/workflows/links.yml)）。
+- 每天自动搜索候选仓库，汇总到一个 Issue。不会自动入表，维护者逐个读出处、手工打标签。
+- 数字都标了核对日期，每次改动都会写进 [AI 逆向周报](https://github.com/AIshihzong/awesome-reverse-engineer-anything/releases)。
+
+### 贡献者
+
+感谢 [@Rakesh-7989](https://github.com/Rakesh-7989) 搭建 CI、校验规则和英文 X 页面，[@AlicanAkyol](https://github.com/AlicanAkyol) 贡献 blindsight，以及每一位通过 [Issue 表单](https://github.com/AIshihzong/awesome-reverse-engineer-anything/issues/new?template=case.yml)投稿的朋友。
+
+---
+
+如果这份列表帮你省了一次搜索，[点个 ⭐](https://github.com/AIshihzong/awesome-reverse-engineer-anything) 能让更多人找到它。新案例每周收进 [AI 逆向周报](https://github.com/AIshihzong/awesome-reverse-engineer-anything/releases)。
